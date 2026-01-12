@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Timetable Now</title>
+
+  <!-- GSAP (CDN). If you want fully offline, download gsap.min.js into /js/vendor and update this tag. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <div class="app" id="app">
+      <div class="topbar">
+        <div class="title">
+          <h1>Timetable Now</h1>
+          <div class="sub" id="subtitle">Loading…</div>
+        </div>
+        <div class="clock">
+          <div class="time" id="clockTime">--:--</div>
+          <div class="date" id="clockDate">---</div>
+        </div>
+      </div>
+
+      <div class="seg" id="daySeg"></div>
+
+      <div class="grid">
+        <div class="glass" id="nowCard">
+          <div class="shine"></div>
+          <div class="card">
+            <div class="cardhead">
+              <div class="k">
+                <div class="tag">Now <span class="pill" id="nowPill">—</span></div>
+              </div>
+              <div class="pill" id="nowCountdown">—</div>
+            </div>
+
+            <div class="mainline">
+              <h2 class="subject" id="nowSubject">—</h2>
+              <div class="meta">
+                <div class="chip" id="nowRoom">Room: —</div>
+                <div class="chip" id="nowTimeRange">—</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tag">Next <span class="pill" id="nextPill">—</span></div>
+            <div class="mainline" style="margin-top:10px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-size:18px;font-weight:760;letter-spacing:-.02em" id="nextSubject">—</div>
+                <div class="meta">
+                  <div class="chip" id="nextRoom">Room: —</div>
+                  <div class="chip" id="nextCountdown">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass" id="listCard" style="flex:1; min-height:0;">
+          <div class="shine" style="opacity:.65"></div>
+          <div class="card" style="padding-bottom:12px; min-height:0; display:flex; flex-direction:column;">
+            <div class="cardhead" style="margin-bottom:10px">
+              <div class="k">
+                <div class="tag">Today’s periods</div>
+                <div class="sub" style="margin-top:2px" id="listSub">—</div>
+              </div>
+              <div class="pill" id="statusPill">—</div>
+            </div>
+
+            <div class="list" id="periodList"></div>
+
+            <div class="hint" id="hint">
+              <b>js/data.js</b>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
